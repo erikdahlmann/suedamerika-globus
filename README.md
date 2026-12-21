@@ -10,9 +10,9 @@ Live: https://dm-pkg.de/suedamerika-globus/
 - Wirtschaftsdaten: Weltbank, World Development Indicators (CC BY 4.0); Lücken bei der Inflation: IWF, World Economic Outlook.
 - Ländergrenzen: world-atlas (Natural Earth, gemeinfrei).
 - Erdtexturen: Beispielbilder von three-globe (NASA Blue Marble, gemeinfrei).
-- 3D-Darstellung: globe.gl (MIT-Lizenz).
+- 3D-Darstellung: Three.js (MIT-Lizenz).
+- Schrift: Archivo (SIL Open Font License).
 
-Alles liegt lokal in `lib/`, die Seite lädt nichts von fremden Servern und öffnet auch per Doppelklick.
-Zeitreihe neu bauen: `python3 _werkzeuge/bau_zeitreihe.py`.
+Alles steckt in der einen `index.html`. Die Seite lädt nichts von fremden Servern und öffnet auch per Doppelklick. `?sofort` überspringt den Anflug.
 
-Erstellt mit Claude Opus 5.5. Impressum und Datenschutz: https://dm-pkg.de/impressum.html
+Erstellt mit Claude Opus 5.5 und 5.6. Impressum und Datenschutz: https://dm-pkg.de/impressum.html

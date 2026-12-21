@@ -36,7 +36,7 @@ fluss = [(-79.05,-4.95),(-78.75,-5.25),(-78.6,-5.5),(-78.2,-5.0),(-77.8,-4.6),(-
          (-76.0,-4.95),(-75.6,-5.0),(-75.2,-4.85),(-74.6,-4.6),(-74.0,-4.55),(-73.55,-4.48),(-73.4,-4.1),(-73.25,-3.75),
          (-72.9,-3.5),(-72.4,-3.45),(-71.85,-3.32),(-71.3,-3.45),(-70.9,-3.75),(-70.52,-3.88),(-70.2,-4.1),(-69.95,-4.22),(-69.5,-4.3)]
 nord = Polygon(fluss + [(-69.5, 2), (-81, 2), (-81, -4.95)])
-sa = json.loads(open(f'{P}/lib/suedamerika.js').read()[len('window.SUEDAMERIKA='):-1])
+sa = json.loads(open(f'{P}/src/daten/suedamerika.js').read()[len('window.SUEDAMERIKA='):-1])
 peru = next(shape(f['geometry']) for f in sa['features'] if f['properties']['iso'] == 'PER')
 anspruch = peru.buffer(0).intersection(nord).buffer(0)
 geo = max(getattr(anspruch, 'geoms', [anspruch]), key=lambda g: g.area).simplify(0.02)
@@ -45,4 +45,4 @@ import math
 km2 = geo.area * 111.32**2 * math.cos(math.radians(-2.5))
 print('Anspruch Fläche ca.', round(km2), 'km²', len(ring), 'Punkte')
 out = {'jahre': [int(y) for y in JAHRE], 'daten': daten, 'hinweise': quellen, 'anspruchEcuador': ring}
-open(f'{P}/lib/zeitreihe.js', 'w').write('window.ZEITREIHE=' + json.dumps(out, ensure_ascii=False) + ';')
+open(f'{P}/src/daten/zeitreihe.js', 'w').write('window.ZEITREIHE=' + json.dumps(out, ensure_ascii=False) + ';')
